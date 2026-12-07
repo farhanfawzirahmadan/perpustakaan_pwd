@@ -1,6 +1,6 @@
 <?php
-require_once "auth.php";
-require_once "koneksi.php";
+require_once ("auth.php");
+require_once ("koneksi.php");
 
 $id = $_GET["id"];
 $sql = "SELECT * FROM anggota WHERE id = ?";

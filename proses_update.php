@@ -1,4 +1,5 @@
 <?php
+require_once "auth.php";
 require_once "koneksi.php";
 
 $id = isset($_POST["id"]) ? (int) $_POST["id"] : 0;
@@ -31,7 +32,7 @@ if ($jenis_anggota === "") {
 }
 if ($alamat === "") {
     $errors[] = "Alamat harus diisi.";
-}
+}   
 
 if (count($errors) > 0) {
     echo "<h3>Data belum valid</h3><ul>";
@@ -47,7 +48,7 @@ $sql = "UPDATE anggota SET no_anggota = ?, nama_lengkap = ?, email = ?, no_hp = 
 $stmt = mysqli_prepare($koneksi, $sql);
 mysqli_stmt_bind_param(
     $stmt,
-    "ssssssi",
+    "ssssssi",  
     $no_anggota,
     $nama_lengkap,
     $email,

@@ -1,5 +1,5 @@
 <?php
-
+require_once "auth.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: form_anggota.php");
